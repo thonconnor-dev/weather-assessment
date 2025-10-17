@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Show Weather</title>
+  <link rel="stylesheet" th:href="@{/css/weather.css}"/>
+</head>
+<body>
+<section class="card">
+  <header>
+    <h1>Show Weather</h1>
+  </header>
+  <main>
+    <form th:action="@{/weather/current}" method="get">
+      <div class="field-group" th:classappend="${zipCodeError} != null ? ' has-error' : ''">
+        <input
+            type="text"
+            name="zipCode"
+            th:value="${zipCode}"
+            placeholder="Enter Zip Code..."/>
+        <p id="zipCodeError" class="error-message" th:if="${zipCodeError != null}" th:text="${zipCodeError}">Error</p>
+      </div>
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="weather-details" th:if="${currentWeather != null}">
+      <div class="weather-header">
+        <h2 th:text="'City: ' + ${currentWeather.cityName}">City Name</h2>
+        <span th:text="'ZIP ' + ${currentWeather.zipCode}">ZIP 00000</span>
+        <div th:text="${cachingState}"></div>
+      </div>
+      <div class="data-grid">
+        <div class="metric">
+          <label>Temperature</label>
+          <span th:text="${currentWeather.current.temp} + ' °F'">72°F</span>
+        </div>
+        <div class="metric">
+          <label>Feels Like</label>
+          <span th:text="${currentWeather.current.feelLike} + ' °F'">70°F</span>
+        </div>
+        <div class="metric">
+          <label>Min Temp</label>
+          <span th:text="${currentWeather.current.minTemp} + ' °F'">65°F</span>
+        </div>
+        <div class="metric">
+          <label>Max Temp</label>
+          <span th:text="${currentWeather.current.maxTemp} + ' °F'">80°F</span>
+        </div>
+        <div class="metric">
+          <label>Pressure</label>
+          <span th:text="${currentWeather.current.pressure}">1012 hPa</span>
+        </div>
+        <div class="metric">
+          <label>Humidity</label>
+          <span th:text="${currentWeather.current.humidity}">55%</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</section>

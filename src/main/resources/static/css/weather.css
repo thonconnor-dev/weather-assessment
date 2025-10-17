@@ -1,0 +1,157 @@
+:root {
+  color-scheme: light;
+  --accent: #83b2ed;
+  --accent-light: #ebf4ff;
+  --border: #dce3ed;
+  --bg: #f7fafc;
+  --text: #1a202c;
+  --muted: #4a5568;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  color: var(--text);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--bg), #fff);
+  padding: 2rem;
+}
+
+.card {
+  width: min(560px, 100%);
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 20px 40px rgba(44, 82, 130, 0.1);
+  overflow: hidden;
+}
+
+header {
+  background: var(--accent);
+  color: #fff;
+  padding: 1.75rem;
+}
+
+header h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+main {
+  padding: 1.75rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+form {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.field-group {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+input[type="text"] {
+  flex: 1 1 auto;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--accent-light);
+}
+
+input[type="text"]::placeholder {
+  color: var(--muted);
+}
+
+button {
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(44, 82, 130, 0.2);
+}
+
+.field-group.has-error input[type="text"] {
+  border-color: #f56565;
+  background: #fff5f5;
+}
+
+.error-message {
+  font-size: 0.85rem;
+  color: #c53030;
+  padding-left: 0.25rem;
+}
+
+.weather-details {
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.weather-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.weather-header h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.weather-header span {
+  font-size: 0.95rem;
+  color: var(--muted);
+  background: var(--accent-light);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+}
+
+.data-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.metric {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.75rem;
+  background: #fefefe;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.metric label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.metric span {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
